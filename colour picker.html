@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Picker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background-color: #f4f4f4;
+      transition: background 0.5s;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input[type="color"] {
+      width: 150px;
+      height: 50px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #colorValue {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Simple Color Picker</h1>
+  <input type="color" id="colorPicker" />
+  <div id="colorValue">Select a color</div>
+
+  <script>
+    const colorPicker = document.getElementById('colorPicker');
+    const colorValue = document.getElementById('colorValue');
+
+    colorPicker.addEventListener('input', function () {
+      const color = colorPicker.value;
+      document.body.style.backgroundColor = color;
+      colorValue.textContent = `Selected Color: ${color}`;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Countdown Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background: #f0f0f0;
+    }
+    #timer {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="timer">60</div>
+  <button onclick="startCountdown()">Start Countdown</button>
+
+  <script>
+    let timeLeft = 60; // seconds
+    let timerId;
+
+    function updateTimer() {
+      const timerEl = document.getElementById('timer');
+      if (timeLeft <= 0) {
+        clearInterval(timerId);
+        timerEl.textContent = "Time's up!";
+      } else {
+        timerEl.textContent = timeLeft;
+        timeLeft--;
+      }
+    }
+
+    function startCountdown() {
+      clearInterval(timerId);
+      timeLeft = 60; // reset to 60 seconds
+      updateTimer(); // immediately show the starting time
+      timerId = setInterval(updateTimer, 1000);
+    }
+  </script>
+
+</body>
+</html>

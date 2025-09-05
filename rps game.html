@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f0f0f0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: white;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ddd;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 20px;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Rock, Paper, Scissors</h1>
+
+  <div>
+    <button onclick="play('rock')">✊ Rock</button>
+    <button onclick="play('paper')">✋ Paper</button>
+    <button onclick="play('scissors')">✌️ Scissors</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    function play(userChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+      let message = `You chose <b>${userChoice}</b>. Computer chose <b>${computerChoice}</b>.<br>`;
+
+      if (userChoice === computerChoice) {
+        message += "<b>It's a tie!</b>";
+      } else if (
+        (userChoice === 'rock' && computerChoice === 'scissors') ||
+        (userChoice === 'paper' && computerChoice === 'rock') ||
+        (userChoice === 'scissors' && computerChoice === 'paper')
+      ) {
+        message += "<b>You win! 🎉</b>";
+      } else {
+        message += "<b>You lose! 😢</b>";
+      }
+
+      document.getElementById('result').innerHTML = message;
+    }
+  </script>
+
+</body>
+</html>

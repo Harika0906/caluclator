@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Currency Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f7f7f7;
+      text-align: center;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      font-size: 1em;
+    }
+    button {
+      cursor: pointer;
+      background-color: #370eaa;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.2em;
+      color: #575050;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Simple Currency Converter</h2>
+
+  <input type="number" id="amount" placeholder="Enter amount" />
+
+  <select id="fromCurrency">
+    <option value="USD">USD - US Dollar</option>
+    <option value="EUR">EUR - Euro</option>
+    <option value="INR">INR - Indian Rupee</option>
+    <option value="GBP">GBP - British Pound</option>
+  </select>
+
+  <select id="toCurrency">
+    <option value="INR">INR - Indian Rupee</option>
+    <option value="USD">USD - US Dollar</option>
+    <option value="EUR">EUR - Euro</option>
+    <option value="GBP">GBP - British Pound</option>
+  </select>
+
+  <button onclick="convertCurrency()">Convert</button>
+
+  <div id="result"></div>
+
+  <script>
+    // Hardcoded example exchange rates relative to USD
+    const exchangeRates = {
+      USD: 1,
+      EUR: 0.91,
+      INR: 82.7,
+      GBP: 0.79
+    };
+
+    function convertCurrency() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const from = document.getElementById('fromCurrency').value;
+      const to = document.getElementById('toCurrency').value;
+
+      if (isNaN(amount) || amount <= 0) {
+        alert('Please enter a valid amount');
+        return;
+      }
+
+      // Convert amount to USD first
+      const amountInUSD = amount / exchangeRates[from];
+
+      // Convert USD to target currency
+      const convertedAmount = amountInUSD * exchangeRates[to];
+
+      document.getElementById('result').textContent =
+        `${amount} ${from} = ${convertedAmount.toFixed(2)} ${to}`;
+    }
+  </script>
+
+</body>
+</html>
